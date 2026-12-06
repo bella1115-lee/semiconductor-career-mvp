@@ -1,0 +1,35 @@
+# macOS 系統檔
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+.Spotlight-V100
+.Trashes
+
+# Windows 系統檔
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+desktop.ini
+
+# 編輯器與 IDE 設定 / 暫存檔
+.vscode/
+.idea/
+*.sublime-workspace
+*.swp
+*.swo
+*~
+*.tmp
+*.bak
+
+# 記錄檔
+*.log
+
+# 環境變數與私人機密資訊
+.env
+.env.*
+*.pem
+*.key
+
+# 日後若引入前端工具的套件與快取目錄
+node_modules/

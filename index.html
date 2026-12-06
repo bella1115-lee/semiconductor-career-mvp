@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>半導體職涯探索平台｜先看真實樣貌，再思考值不值得投入</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- 頂部導覽列 -->
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <button type="button" class="brand-btn" id="brand-home-btn" aria-label="返回首頁">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="6" y="6" width="12" height="12" rx="2"></rect>
+            <path d="M9 1v5M15 1v5M9 18v5M15 18v5M1 9h5M1 15h5M18 9h5M18 15h5"></path>
+          </svg>
+        </span>
+        <span>
+          <span class="brand-title">半導體職涯探索平台</span>
+          <span class="brand-sub">以資訊為基礎・以思考為核心</span>
+        </span>
+      </button>
+
+      <nav class="nav-actions" aria-label="主要導覽">
+        <button type="button" class="nav-btn" id="nav-explore-btn">探索職業</button>
+        <button type="button" class="nav-btn primary" id="nav-notes-btn">
+          <span>我的思考筆記</span>
+          <span class="badge-count" id="nav-note-count">0</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- 視圖一：職業探索首頁 -->
+  <main id="explore-view">
+    <section class="hero">
+      <div class="container hero-inner">
+        <span class="hero-pill">不先用測驗幫你貼標籤・MVP 第一版</span>
+        <h1>別只因為「高薪」想像半導體，先看懂真實工作與代價</h1>
+        <p>
+          這不是職業興趣測驗，也不是冷冰冰的百科全書。你可以自由挑選感興趣的半導體職業，閱讀有來源根據的工作實況，並透過開放式問題整理自己的期待與底線。
+        </p>
+        <div class="hero-steps">
+          <div class="hero-step">
+            <strong>1. 自由探索職業</strong>
+            <span>依產業上中下游瀏覽，直接點進想了解的角色。</span>
+          </div>
+          <div class="hero-step">
+            <strong>2. 閱讀真實資訊</strong>
+            <span>涵蓋工作、薪資、環境與工時，附資料來源與年份。</span>
+          </div>
+          <div class="hero-step">
+            <strong>3. 邊讀邊做思考</strong>
+            <span>記錄你重視的條件與取捨，自己判斷值不值得投入。</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="container explore-main">
+      <!-- 搜尋與產業鏈篩選工具列 -->
+      <div class="toolbar" role="search">
+        <div class="search-box">
+          <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input
+            type="text"
+            id="search-input"
+            class="search-input"
+            placeholder="搜尋職業、關鍵字（例如：無塵室、輪班、IC、封裝）"
+            aria-label="搜尋半導體職業"
+          />
+          <button type="button" id="clear-search-btn" class="clear-search-btn hidden" aria-label="清除搜尋">✕</button>
+        </div>
+
+        <div class="filter-group" aria-label="依半導體產業鏈篩選">
+          <button type="button" class="filter-btn active" data-stage="all">全部職業</button>
+          <button type="button" class="filter-btn" data-stage="upstream">上游・IC 設計</button>
+          <button type="button" class="filter-btn" data-stage="midstream">中游・晶圓製造</button>
+          <button type="button" class="filter-btn" data-stage="downstream">下游・封裝測試</button>
+        </div>
+      </div>
+
+      <div class="section-header-row">
+        <h2>選擇一個職業開始了解</h2>
+        <span class="result-count" id="result-count">顯示 4 個職業方向</span>
+      </div>
+
+      <div class="career-grid" id="career-grid"></div>
+    </section>
+  </main>
+
+  <!-- 視圖二：職業深度探索頁 -->
+  <div id="detail-view" class="hidden">
+    <section class="detail-header">
+      <div class="container">
+        <button type="button" class="back-btn" id="back-to-explore-btn">← 返回職業探索列表</button>
+        <div>
+          <span class="chain-badge" id="detail-chain" style="background: rgba(255,255,255,0.14); color: #e0f2fe;"></span>
+          <h1 id="detail-title"></h1>
+          <p class="tagline" id="detail-tagline"></p>
+          <div class="detail-facts" id="detail-facts"></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="container detail-layout">
+      <!-- 章節快速導覽目錄 -->
+      <aside class="toc-sidebar" aria-label="章節目錄">
+        <p class="toc-title">探索章節</p>
+        <ul class="toc-list">
+          <li><button type="button" class="toc-link active" data-target="sec-dailyWork">01 工作內容</button></li>
+          <li><button type="button" class="toc-link" data-target="sec-compensation">02 薪資與福利</button></li>
+          <li><button type="button" class="toc-link" data-target="sec-environment">03 工作環境</button></li>
+          <li><button type="button" class="toc-link" data-target="sec-workLife">04 工時與生活</button></li>
+          <li><button type="button" class="toc-link" data-target="sec-skills">05 所需能力</button></li>
+          <li><button type="button" class="toc-link" data-target="sec-education">06 科系與學習</button></li>
+          <li><button type="button" class="toc-link" data-target="sec-outlook">07 未來與發展</button></li>
+          <li><button type="button" class="toc-link" data-target="sec-related">延伸探索職業</button></li>
+        </ul>
+
+        <div class="toc-progress-box">
+          <div class="toc-progress-label">
+            <span>引導思考進度</span>
+            <strong id="toc-progress-text">0 / 4 題</strong>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="toc-progress-fill" style="width: 0%;"></div>
+          </div>
+          <button type="button" class="btn btn-primary" id="toc-open-notes-btn" style="width: 100%;">
+            打開我的思考筆記
+          </button>
+        </div>
+      </aside>
+
+      <!-- 七大模組與嵌入式引導思考內容 -->
+      <div class="detail-content" id="detail-content"></div>
+    </div>
+  </div>
+
+  <!-- 側邊抽屜：我的職涯思考筆記 -->
+  <div class="drawer-backdrop hidden" id="notes-drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
+    <div class="drawer-panel">
+      <div class="drawer-header">
+        <h2 id="drawer-title">我的職涯思考筆記</h2>
+        <button type="button" class="icon-close-btn" id="close-drawer-btn" aria-label="關閉筆記">✕</button>
+      </div>
+
+      <div class="drawer-body">
+        <p class="drawer-intro">
+          這裡會自動彙整你在閱讀過程中寫下的想法。系統不會幫你打分數，請依照自己的生活期待整理出屬於你的判斷依據。
+        </p>
+
+        <div id="drawer-answers-list" style="display: flex; flex-direction: column; gap: 12px;"></div>
+
+        <div class="synthesis-block">
+          <h3>綜合整理：釐清自己的職涯條件</h3>
+
+          <div>
+            <span class="field-label">1. 我最重視的條件（可複選）</span>
+            <div class="tag-selector" id="condition-tags-wrap"></div>
+            <input
+              type="text"
+              id="custom-condition-input"
+              class="search-input"
+              style="padding-left: 12px;"
+              placeholder="補充其他你在意的條件（例如：離家近、能出國發展）"
+            />
+          </div>
+
+          <div>
+            <label class="field-label" for="tradeoff-note-input">2. 我願意／較難接受的代價</label>
+            <textarea
+              id="tradeoff-note-input"
+              class="reflection-textarea"
+              style="min-height: 82px; border-color: #cbd5e1;"
+              placeholder="例如：可以接受偶爾加班，但長期大夜輪班會影響健康，需要再評估……"
+            ></textarea>
+          </div>
+
+          <div>
+            <span class="field-label">3. 目前對這份職業的初步態度（僅供自我紀錄）</span>
+            <div class="stance-options">
+              <button type="button" class="stance-btn" data-stance="想進一步深入了解">想進一步深入了解</button>
+              <button type="button" class="stance-btn" data-stance="先觀望，想比較其他職業">先觀望，想比較其他職業</button>
+              <button type="button" class="stance-btn" data-stance="目前傾向不考慮">目前傾向不考慮</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="drawer-footer">
+        <div class="drawer-footer-left">
+          <button type="button" class="btn btn-primary" id="copy-notes-btn">複製整理結果</button>
+          <button type="button" class="btn btn-secondary" id="download-notes-btn">下載 .txt</button>
+        </div>
+        <button type="button" class="btn btn-danger-ghost" id="clear-notes-btn">清空</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 頁內彈窗（即將開放預覽 / 清空確認） -->
+  <div class="modal-backdrop hidden" id="app-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-card">
+      <h3 id="modal-title"></h3>
+      <p id="modal-body"></p>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-secondary" id="modal-close-btn">關閉</button>
+        <button type="button" class="btn btn-danger-ghost hidden" id="modal-confirm-clear">確認清空</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 輕量提示列 -->
+  <div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
+
+  <footer class="site-footer">
+    <div class="container">
+      半導體職涯探索平台 MVP・所有薪資與招募統計皆標註公開資料來源與年份，僅供職涯探索參考，不含標準答案或適性評分。
+    </div>
+  </footer>
+
+  <!-- 獨立資料檔優先載入，再載入互動主程式 -->
+  <script src="careers-data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
